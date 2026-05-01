@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ClipNote — Clipboard Snippet Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+    <header class="header"><span class="logo">📋 <b>Clip<span class="accent">Note</span></b></span>
+        <div class="header-actions">
+            <input type="text" id="search" class="search" placeholder="Search snippets..." oninput="render()">
+            <button class="btn btn-sm" onclick="exportAll()">📥 Export</button>
+        </div>
+    </header>
+    <div class="add-bar">
+        <input type="text" id="title" class="input" placeholder="Title (optional)">
+        <select id="lang" class="input input-xs"><option value="text">📝 Text</option><option value="js">🟨 JS</option><option value="python">🐍 Python</option><option value="html">🌐 HTML</option><option value="css">🎨 CSS</option><option value="sql">🗃️ SQL</option><option value="bash">💻 Bash</option><option value="json">📦 JSON</option></select>
+        <button class="btn btn-primary" onclick="addSnippet()">+ Add</button>
+    </div>
+    <textarea id="content" class="textarea" placeholder="Paste your snippet here..."></textarea>
+    <div class="tags-bar">
+        <button class="tag-btn active" data-tag="all" onclick="setTag('all')">All</button>
+        <button class="tag-btn" data-tag="starred" onclick="setTag('starred')">⭐ Starred</button>
+    </div>
+    <div class="snippets" id="snippets"></div>
+</div>
+<script src="app.js"></script>
+</body></html>
